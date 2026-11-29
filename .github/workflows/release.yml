@@ -1,0 +1,26 @@
+name: release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Publish
+        run: dotnet publish Windows/src/Orbis.Windows/Orbis.Windows.csproj -c Release -r win-x64 --self-contained false -p:WindowsAppSDKSelfContained=false -o Windows/src/Orbis.Windows/publish/framework
+      - name: Install Inno Setup
+        run: choco install innosetup -y
+      - name: Build installer
+        run: & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\Orbis.iss
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Orbis-Setup
+          path: artifacts/*.exe

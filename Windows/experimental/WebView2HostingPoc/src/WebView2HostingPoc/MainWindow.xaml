@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="WebView2HostingPoc.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="WebView2 Hosting PoC">
+
+    <Grid x:Name="RootGrid" Loaded="OnRootLoaded">
+        <Grid.Resources>
+            <Style TargetType="Button">
+                <Setter Property="Margin" Value="2" />
+                <Setter Property="Padding" Value="8,4" />
+            </Style>
+        </Grid.Resources>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="160" />
+        </Grid.RowDefinitions>
+
+        <!-- Host strategy + test buttons (intentionally minimal; no browser chrome). -->
+        <StackPanel Grid.Row="0" Orientation="Vertical" Spacing="4" Padding="8">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Text="Host:" VerticalAlignment="Center" />
+                <ComboBox x:Name="HostCombo" SelectedIndex="0" Width="220">
+                    <ComboBoxItem Content="Windowed CoreWebView2Controller" IsSelected="True" />
+                    <ComboBoxItem Content="Composition CoreWebView2CompositionController" />
+                    <ComboBoxItem Content="XAML WebView2 (default profile only)" />
+                </ComboBox>
+                <Button Content="Create host" Click="OnCreateHost" />
+                <Button Content="Dispose host" Click="OnDisposeHost" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <Button Content="Run all tests" Click="OnRunAllTests" />
+                <Button Content="Cookie isolation" Click="OnCookieIsolation" />
+                <Button Content="Same-name share" Click="OnSameNameShare" />
+                <Button Content="Private isolation" Click="OnPrivateIsolation" />
+                <Button Content="Suspend/Resume" Click="OnSuspendResume" />
+                <Button Content="Dispose/Recreate" Click="OnDisposeRecreate" />
+                <Button Content="Focus/Keyboard" Click="OnFocusKeyboard" />
+                <Button Content="Resize" Click="OnResize" />
+                <Button Content="DPI report" Click="OnDpiReport" />
+                <Button Content="Process info" Click="OnProcessInfo" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <Button Content="Clear log" Click="OnClearLog" />
+                <Button Content="Open Data-dir" Click="OnOpenDataDir" />
+                <TextBlock x:Name="StatusText" VerticalAlignment="Center" Text="Ready." />
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Placeholder the WebView is positioned over (airspace: XAML cannot draw on top). -->
+        <Grid Grid.Row="1" Background="#10808080">
+            <Grid x:Name="WebViewPlaceholder" Background="Transparent" />
+            <TextBlock x:Name="PlaceholderHint"
+                       Text="WebView host renders here"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Opacity="0.5" IsHitTestVisible="False" />
+        </Grid>
+
+        <TextBox x:Name="LogBox" Grid.Row="2" IsReadOnly="True"
+                 TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                 FontFamily="Consolas" FontSize="11" Padding="6" />
+    </Grid>
+</Window>
