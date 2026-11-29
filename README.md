@@ -4,8 +4,6 @@
 
 Orbis is built with WinUI 3 and Microsoft Edge WebView2. It features a compact vertical tab column, a floating address capsule, and a clean browsing interface designed to keep distractions and overhead to a minimum.
 
-**Repository:** [NightEye2004/Orbis-Browser](https://github.com/NightEye2004/Orbis-Browser)
-
 ## Download
 
 Visit the [GitHub Releases](https://github.com/NightEye2004/Orbis-Browser/releases) page to download the latest Windows installer.
@@ -30,7 +28,6 @@ Visit the [GitHub Releases](https://github.com/NightEye2004/Orbis-Browser/releas
 Implemented features:
 
 - **Vertical Tabs** – Favicons, loading indicators, mute indicators, and individual tab controls.
-- **Spaces** – Organize tabs into separate groups with a space switcher.
 - **Bookmarks and History** – Save bookmarks and revisit previously viewed pages.
 - **Downloads** – Manage downloads through a dedicated panel with a Save As dialog.
 - **Private Browsing** – Private tabs use a separate WebView2 profile.
@@ -178,12 +175,12 @@ The published output is approximately 79 MB.
 
 ## Building the Installer
 
-Orbis uses **Inno Setup 6** to generate its Windows installer.
+Orbis uses **Inno Setup** to generate its Windows installer (tested with Inno Setup 7).
 
 ### Prerequisites
 
 - A successful framework-dependent Release publish.
-- Inno Setup 6 installed on your system.
+- Inno Setup 6 or 7 installed on your system.
 
 Installer configuration:
 
@@ -196,14 +193,10 @@ installer\Orbis.iss
 After publishing the application, run:
 
 ```powershell
-& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\Orbis.iss
+& "C:\Program Files\Inno Setup 7\ISCC.exe" installer\Orbis.iss
 ```
 
-The installer is generated at:
-
-```text
-artifacts\Orbis-Setup-1.0.0.exe
-```
+The installer is generated at `artifacts\Orbis-Setup-1.0.0.exe` (about 21 MB).
 
 ### Installation Testing
 
@@ -218,7 +211,7 @@ Test the following:
 - Uninstallation completes successfully.
 - `%LOCALAPPDATA%\Orbis` remains intact after uninstalling.
 
-**Note:** The installer has not yet been compiled in the development environment used to prepare this documentation because Inno Setup's compiler (`ISCC.exe`) was unavailable.
+**Note:** The installer has been compiled successfully with Inno Setup 7 (21 MB). Clean-machine installation and uninstallation are still unverified.
 
 ## Troubleshooting
 
