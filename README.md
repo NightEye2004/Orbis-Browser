@@ -163,4 +163,4 @@ Run the installer from an elevated prompt if the install directory is protected,
 
 ## Performance notes
 
-Orbis is designed to be lightweight: a small UI, no bundled Chromium, and the Evergreen WebView2 Runtime. Actual memory use depends on the number of open tabs, the websites loaded and the WebView2 processes. In this repository an idle Release build measured roughly 142 MB of working set for the .NET + WebView2 process set; this is not a guarantee and will vary by machine and workload.
+Orbis is designed to be lightweight: a small UI, no bundled Chromium, and the Evergreen WebView2 Runtime. Actual memory use depends on the number of open tabs, the websites loaded and the WebView2 processes. In this repository an idle Release build measured roughly 48 MB of working set for the .NET + WebView2 process set; this is not a guarantee and will vary by machine and workload.
