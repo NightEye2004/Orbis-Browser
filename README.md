@@ -63,13 +63,13 @@ Orbis is **not** a portable application. The published build is framework-depend
 If you do not want to install Orbis, you can run the published executable directly after installing those runtimes:
 
 ```powershell
-Windows\src\Search.Windows\publish\framework\Orbis.Windows.exe
+Windows\src\Orbis.Windows\publish\framework\Orbis.Windows.exe
 ```
 
 A self-contained publish (larger, no .NET/Windows App Runtime install required) can be produced with:
 
 ```powershell
-dotnet publish Windows\src\Search.Windows\Orbis.Windows.csproj -c Release -r win-x64 --self-contained true -o Windows\src\Search.Windows\publish\self-contained
+dotnet publish Windows\src\Orbis.Windows\Orbis.Windows.csproj -c Release -r win-x64 --self-contained true -o Windows\src\Orbis.Windows\publish\self-contained
 ```
 
 Self-contained output is about 231 MB and still requires the WebView2 Runtime.
@@ -87,20 +87,20 @@ Self-contained output is about 231 MB and still requires the WebView2 Runtime.
 ```powershell
 git clone https://github.com/NightEye2004/Orbis-Browser.git
 cd Orbis-Browser
-dotnet restore Windows\src\Search.Windows\Orbis.Windows.csproj
+dotnet restore Windows\src\Orbis.Windows\Orbis.Windows.csproj
 ```
 
 ### Build and run
 
 ```powershell
-dotnet build Windows\src\Search.Windows\Orbis.Windows.csproj -c Debug
-Windows\src\Search.Windows\bin\Debug\net10.0-windows10.0.19041.0\win-x64\Orbis.Windows.exe
+dotnet build Windows\src\Orbis.Windows\Orbis.Windows.csproj -c Debug
+Windows\src\Orbis.Windows\bin\Debug\net10.0-windows10.0.19041.0\win-x64\Orbis.Windows.exe
 ```
 
 Release build:
 
 ```powershell
-dotnet build Windows\src\Search.Windows\Orbis.Windows.csproj -c Release
+dotnet build Windows\src\Orbis.Windows\Orbis.Windows.csproj -c Release
 ```
 
 ### Publish
@@ -108,7 +108,7 @@ dotnet build Windows\src\Search.Windows\Orbis.Windows.csproj -c Release
 Framework-dependent (used by the installer):
 
 ```powershell
-dotnet publish Windows\src\Search.Windows\Orbis.Windows.csproj -c Release -r win-x64 --self-contained false -p:WindowsAppSDKSelfContained=false -o Windows\src\Search.Windows\publish\framework
+dotnet publish Windows\src\Orbis.Windows\Orbis.Windows.csproj -c Release -r win-x64 --self-contained false -p:WindowsAppSDKSelfContained=false -o Windows\src\Orbis.Windows\publish\framework
 ```
 
 The output is approximately 79 MB.
@@ -152,7 +152,7 @@ Run the installer from an elevated prompt if the install directory is protected,
 
 | Path | Purpose |
 | --- | --- |
-| `Windows/src/Search.Windows` | WinUI 3 application (folder name is historical; assembly is `Orbis.Windows`) |
+| `Windows/src/Orbis.Windows` | WinUI 3 application |
 | `Windows/src/Directory.Packages.props` | Central NuGet package versions |
 | `Windows/src/global.json` | Pinned .NET SDK |
 | `Windows/docs` | Architecture and phase notes |
